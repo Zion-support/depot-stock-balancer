@@ -1,0 +1,22 @@
+:root{color-scheme:light;--ink:#17283e;--accent:#064b9a;--surface:#f1f6fc;--line:#8aabc9;--focus:#832500}
+*{box-sizing:border-box}
+body{color:var(--ink);background:#fff;margin:0;font:1rem/1.65 system-ui,sans-serif}
+.shell{width:min(880px,100%);padding:clamp(1rem,4vw,2rem);margin-inline:auto}
+header .brand{font-weight:700}
+h1,h2{line-height:1.28}
+h1{font-size:clamp(1.75rem,5vw,2.6rem)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:1rem;padding:clamp(.8rem,3.5vw,1.5rem)}
+a{color:var(--accent);font-weight:650;text-underline-offset:.18em}
+a:focus-visible,h2:focus{outline:3px solid var(--focus);outline-offset:3px}
+.languages{display:flex;flex-wrap:wrap;gap:.4rem}
+.languages a,.card>a,footer a{display:inline-flex;align-items:center;min-height:44px;padding:.35rem .65rem;border-radius:.35rem}
+.languages a{border:1px solid var(--line)}
+.languages [aria-current="page"]{font-weight:800;background:var(--surface);text-decoration-thickness:.18em}
+.skip{position:fixed;z-index:2;inset:1rem auto auto 1rem;background:#fff;padding:.5rem}
+.skip:not(:focus){clip-path:inset(50%);width:1px;height:1px;padding:0;overflow:hidden}
+table{width:100%;border-collapse:collapse;table-layout:fixed;overflow-wrap:anywhere}
+th,td{vertical-align:top;text-align:start;border-block-end:1px solid var(--line);padding:.4rem}
+th:first-child{width:33%}
+caption{text-align:start;font-weight:750;margin-block:.6rem}
+.boundary{border-inline-start:.25rem solid var(--accent);padding-inline-start:.65rem}
+footer{display:flex;flex-wrap:wrap;gap:.6rem;margin-block-start:1rem}
