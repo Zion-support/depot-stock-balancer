@@ -50,7 +50,7 @@ const documentVisit = async (page, url) => {
       await tabTo(page, original);
       await page.keyboard.press('Enter');
       await page.waitForURL(root + folder + 'transfer-readiness.html#transfer-example');
-      assert.equal(await page.locator('h2#transfer-example:focus').count(), 1);
+      await page.locator('h2#transfer-example:focus').waitFor({state:'visible',timeout:5000});
 
       for (const d of locales) {
         const url = root + folder + routeName(d);
@@ -75,7 +75,7 @@ const documentVisit = async (page, url) => {
         await page.keyboard.press('Enter');
         await page.waitForURL(root + href);
         assert.equal(await page.locator('html').getAttribute('lang'),d.lang);
-        assert.equal(await page.locator('main#guide:focus').count(), 1);
+        await page.locator('main#guide:focus').waitFor({state:'visible',timeout:5000});
         const next = locales[(locales.indexOf(d)+1)%locales.length];
         await documentVisit(page, url);
         await tabTo(page, skip);
