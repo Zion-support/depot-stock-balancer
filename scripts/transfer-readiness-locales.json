@@ -21,7 +21,9 @@
     "boundary": "No transfer or visit is authorized here. If evidence is missing, keep the plan open and record an owner and next update.",
     "verifyPart": "Verify the replacement part",
     "directory": "Explore the App Network directory",
-    "original": "Original Depot Stock Balancer page (English)"
+    "original": "Original Depot Stock Balancer page (English)",
+    "visitChecklistLabel": "Review the separate replacement-part visit checklist",
+    "visitChecklistNote": "Verified receipt and part identity are not stock release or permission to dispatch. Confirm site access, written scope and price, written client acceptance, the matching purchase order and Zion’s separate written release before dispatch. This link transfers no data."
   },
   {
     "lang": "pt-BR",
@@ -45,7 +47,9 @@
     "boundary": "Este guia não autoriza transferência nem visita. Se faltar evidência, mantenha o plano em aberto e registre o responsável e a próxima atualização.",
     "verifyPart": "Conferir a peça de reposição",
     "directory": "Explorar o diretório da rede de apps",
-    "original": "Página original do Depot Stock Balancer (em inglês)"
+    "original": "Página original do Depot Stock Balancer (em inglês)",
+    "visitChecklistLabel": "Conferir o checklist específico da visita de substituição de peça",
+    "visitChecklistNote": "Recebimento e identificação da peça verificados não significam liberação de estoque nem autorização para mobilizar o técnico. Antes de mobilizar o técnico, confirme o acesso ao local, o escopo e o preço por escrito, o aceite formal do cliente por escrito, o pedido de compra correspondente e a liberação separada da Zion por escrito. Este link não transfere dados."
   },
   {
     "lang": "es",
@@ -69,7 +73,9 @@
     "boundary": "Esta guía no autoriza traslados ni visitas. Si falta evidencia, deja el plan pendiente y anota quién debe actuar y cuándo se actualizará.",
     "verifyPart": "Verificar el repuesto",
     "directory": "Explorar el directorio de la red de aplicaciones",
-    "original": "Página original de Depot Stock Balancer (en inglés)"
+    "original": "Página original de Depot Stock Balancer (en inglés)",
+    "visitChecklistLabel": "Consultar la lista específica para una visita de sustitución de pieza",
+    "visitChecklistNote": "La recepción y la identificación verificadas del repuesto no equivalen a una liberación de existencias ni a un permiso de movilización. Antes de movilizar a un técnico, confirme el acceso al sitio, el alcance y el precio por escrito, la aceptación escrita del cliente, el pedido de compra correspondiente y la autorización independiente de Zion por escrito. Este enlace no transfiere datos."
   },
   {
     "lang": "fr",
@@ -93,7 +99,9 @@
     "boundary": "Ce guide n’autorise ni transfert ni intervention. S’il manque un justificatif, laissez le plan ouvert et indiquez la personne responsable et l’heure du prochain point.",
     "verifyPart": "Vérifier la pièce de rechange",
     "directory": "Explorer l’annuaire du réseau d’applications",
-    "original": "Page originale de Depot Stock Balancer (en anglais)"
+    "original": "Page originale de Depot Stock Balancer (en anglais)",
+    "visitChecklistLabel": "Consulter la liste dédiée à la visite de remplacement de pièce",
+    "visitChecklistNote": "La réception et l’identification vérifiées de la pièce ne valent ni libération du stock ni autorisation de mobilisation. Avant toute mobilisation, confirmez l’accès au site, le périmètre et le prix par écrit, l’accord écrit du client, le bon de commande correspondant et l’autorisation écrite distincte de Zion. Ce lien ne transfère aucune donnée."
   },
   {
     "lang": "de",
@@ -117,6 +125,8 @@
     "boundary": "Dieser Leitfaden genehmigt weder eine Umlagerung noch einen Einsatz. Fehlt ein Nachweis, lassen Sie den Plan offen und erfassen Sie die zuständige Person und den nächsten Rückmeldetermin.",
     "verifyPart": "Ersatzteil prüfen",
     "directory": "Verzeichnis des App-Netzwerks öffnen",
-    "original": "Originalseite von Depot Stock Balancer (Englisch)"
+    "original": "Originalseite von Depot Stock Balancer (Englisch)",
+    "visitChecklistLabel": "Separate Checkliste für den Ersatzteilaustausch vor Ort ansehen",
+    "visitChecklistNote": "Der bestätigte Erhalt und die geprüfte Identität des Teils sind weder eine Bestandsfreigabe noch eine Einsatzgenehmigung. Bestätigen Sie vor der Entsendung den Standortzugang, schriftlichen Umfang und Preis, die schriftliche Kundenzusage, die passende Bestellung und die separate schriftliche Freigabe durch Zion. Dieser Link überträgt keine Daten."
   }
 ]
