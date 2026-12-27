@@ -9,6 +9,7 @@ function buildDepot(d,list) {
  const path=x=>`transfer-readiness${x.suffix}.html`;
  const code=d.lang.slice(0,2);
  const parts=`/zion-ai-spare-parts-matcher/${code==="en"?"":`index-${d.lang.toLowerCase()}.html`}#guide`;
+ const visit=`/zion-ai-site-survey-planner/${code==="en"?"":`index-${d.lang.toLowerCase()}.html`}#visit-checklist`;
  return `<!doctype html>
 <html lang="${d.lang}">
 <head>
@@ -48,6 +49,8 @@ ${list.map(x=>`<a href="${path(x)}#transfer-example" lang="${x.lang}" hreflang="
 </table>
 <p class="boundary">${esc(d.boundary)}</p>
 <a id="verify-part" href="${parts}" hreflang="${d.lang}">${esc(d.verifyPart)}</a>
+<p><a id="replacement-visit-link" href="${visit}" lang="${d.lang}" hreflang="${d.lang}" aria-describedby="replacement-visit-note">${esc(d.visitChecklistLabel)}</a></p>
+<p id="replacement-visit-note">${esc(d.visitChecklistNote)}</p>
 </section>
 </main>
 <footer>
