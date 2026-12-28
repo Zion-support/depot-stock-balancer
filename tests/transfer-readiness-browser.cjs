@@ -33,6 +33,33 @@ const visitContracts={
     "note": "Der bestätigte Erhalt und die geprüfte Identität des Teils sind weder eine Bestandsfreigabe noch eine Einsatzgenehmigung. Bestätigen Sie vor der Entsendung den Standortzugang, schriftlichen Umfang und Preis, die schriftliche Kundenzusage, die passende Bestellung und die separate schriftliche Freigabe durch Zion. Dieser Link überträgt keine Daten."
   }
 };
+const custodyContracts={
+  "en": {
+    "href": "/zion-app-network/asset-return-verification-guide.html#split-custody",
+    "note": "Separate fictional transfer: the visit requires 2 parts, A and B, but the receiver verifies only A. The carrier marks the second parcel delivered to reception without identifying B or the authorized receiver. Record 1 of 2 received with verified evidence; keep B and the complete transfer pending, name the responsible person and next check, and do not treat the kit as ready or release the visit.",
+    "label": "See a separate return example with one receipt per item"
+  },
+  "pt-BR": {
+    "href": "/zion-app-network/asset-return-verification-guide-pt-br.html#split-custody",
+    "note": "Transferência fictícia separada: a visita exige 2 peças, A e B, mas o responsável pelo recebimento confere apenas A. A transportadora marca o segundo volume como entregue na recepção, sem identificar B ou o destinatário autorizado. Registre 1 de 2 recebidas com evidência verificada; mantenha B e a transferência completa pendentes, indique o responsável e a próxima verificação, sem tratar o kit como pronto nem liberar a visita.",
+    "label": "Veja um exemplo separado de devolução com comprovante por item"
+  },
+  "es": {
+    "href": "/zion-app-network/asset-return-verification-guide-es.html#split-custody",
+    "note": "Traslado ficticio independiente: la visita requiere 2 piezas, A y B, pero la persona que recibe el material solo verifica A. El transportista marca el segundo bulto como entregado en recepción, sin identificar B ni al destinatario autorizado. Registra 1 de 2 recibidas con evidencia verificada; mantén B y el traslado completo pendientes, indica la persona responsable y la próxima comprobación, sin considerar el kit listo ni autorizar la visita.",
+    "label": "Consulta un ejemplo separado de devolución con un comprobante por artículo"
+  },
+  "fr": {
+    "href": "/zion-app-network/asset-return-verification-guide-fr.html#split-custody",
+    "note": "Transfert fictif distinct : l’intervention nécessite 2 pièces, A et B, mais la personne chargée de la réception ne vérifie que A. Le transporteur indique que le second colis a été livré à l’accueil, sans identifier B ni le destinataire habilité. Consignez 1 sur 2 reçue avec un justificatif vérifié ; laissez B et l’ensemble du transfert en attente, désignez la personne responsable et le prochain contrôle, sans considérer le kit prêt ni autoriser l’intervention.",
+    "label": "Voir un exemple de retour distinct avec un justificatif par article"
+  },
+  "de": {
+    "href": "/zion-app-network/asset-return-verification-guide-de.html#split-custody",
+    "note": "Separater fiktiver Transfer: Für den Einsatz werden 2 Teile benötigt, A und B, aber die empfangende Person prüft nur A. Der Frachtführer meldet das zweite Paket als am Empfang zugestellt, ohne B oder die empfangsberechtigte Person zu identifizieren. Erfassen Sie 1 von 2 als mit geprüftem Nachweis empfangen; lassen Sie B und die gesamte Umlagerung offen, benennen Sie die zuständige Person und den nächsten Prüftermin. Das Set gilt nicht als einsatzbereit, der Einsatz wird nicht freigegeben.",
+    "label": "Separates Rückgabebeispiel mit einem Beleg je Position ansehen"
+  }
+};
 for (const d of locales) {
   const v=visitContracts[d.lang], html=readFileSync(join(__dirname,'..',routeName(d)),'utf8');
   const expected='<a id="replacement-visit-link" href="'+v.href+'" lang="'+d.lang+'" hreflang="'+d.lang+'" aria-describedby="replacement-visit-note">'+v.label+'</a>';
@@ -42,7 +69,15 @@ for (const d of locales) {
   assert.equal((html.match(/\bid="replacement-visit-note"/g)||[]).length,1,d.lang);
   const links=[...html.matchAll(/<a[^>]*href="([^"]+)"[^>]*>/g)].map(x=>x[1]);
   const file=d.lang==='en'?'':'index-'+d.lang.toLowerCase()+'.html';
-  assert.deepEqual(links,['#transfer-example',...locales.map(l=>routeName(l)+'#transfer-example'),'/zion-ai-spare-parts-matcher/'+file+'#guide',v.href,'/zion-app-network/directory-'+d.lang.slice(0,2)+'.html#resource-paths-title','/depot-stock-balancer/'],d.lang);
+  const c=custodyContracts[d.lang];
+  assert.equal(d.partialReceipt,c.note,d.lang);
+  assert.equal(d.custodyLink,c.label,d.lang);
+  assert.ok(html.includes('<p id="partial-receipt">'+c.note+'</p>'),d.lang);
+  assert.ok(html.includes('<a id="split-custody-link" href="'+c.href+'" lang="'+d.lang+'" hreflang="'+d.lang+'" aria-describedby="partial-receipt">'+c.label+'</a>'),d.lang);
+  assert.equal((html.match(/\bid="split-custody-link"/g)||[]).length,1,d.lang);
+  assert.equal((html.match(/\bid="partial-receipt"/g)||[]).length,1,d.lang);
+  assert.equal(new URL(c.href,root).search,'');
+  assert.deepEqual(links,['#transfer-example',...locales.map(l=>routeName(l)+'#transfer-example'),'/zion-ai-spare-parts-matcher/'+file+'#guide',v.href,c.href,'/zion-app-network/directory-'+d.lang.slice(0,2)+'.html#resource-paths-title','/depot-stock-balancer/'],d.lang);
   assert.equal(new URL(v.href,root).search,'');
 }
 console.log('PASS exact five native replacement-visit routes, boundary notes and prior anchor order');
@@ -73,6 +108,8 @@ const documentVisit = async (page, url) => {
       }));
       const visitTargets = new Map(locales.map(d => [visitContracts[d.lang].href.split('#')[0],d.lang]));
       const visitRequests=[];
+      const custodyTargets=new Map(locales.map(d=>[custodyContracts[d.lang].href.split('#')[0],d.lang]));
+      const custodyRequests=[];
       await page.route('**/*', async route => {
         const url = new URL(route.request().url()), file = files.get(url.pathname);
         if (url.origin !== root || route.request().method() !== 'GET') return route.abort();
@@ -83,6 +120,11 @@ const documentVisit = async (page, url) => {
           visitRequests.push(url.href);
           const checks=Array.from({length:8},(_,i)=>'<label><input type="checkbox">Checklist item '+(i+1)+'</label>').join('');
           return route.fulfill({status:200,body:'<!doctype html><html lang="'+visitLang+'"><head><link rel="canonical" href="'+root+url.pathname+'"></head><main><section aria-labelledby="visit-checklist"><h2 id="visit-checklist" tabindex="-1">Replacement visit fixture</h2><fieldset><legend>Manual checks</legend>'+checks+'</fieldset></section></main></html>',contentType:'text/html; charset=utf-8'});
+        }
+        const custodyLang=custodyTargets.get(url.pathname);
+        if(custodyLang && !url.search) {
+          custodyRequests.push(url.href);
+          return route.fulfill({status:200,body:'<!doctype html><html lang="'+custodyLang+'"><head><link rel="canonical" href="'+root+url.pathname+'"></head><main><section id="split-custody" tabindex="-1"><h2>Separate receipts fixture</h2><table><tbody><tr><td>A</td></tr><tr><td>B</td></tr><tr><td>B update</td></tr><tr><td>Order</td></tr></tbody></table></section></main></html>',contentType:'text/html; charset=utf-8'});
         }
         const lang = targets.get(url.pathname);
         if (lang) return route.fulfill({status:200,body:`<html lang="${lang}"><main id="guide" tabindex="-1">Part guide</main></html>`,
@@ -159,6 +201,30 @@ const documentVisit = async (page, url) => {
         assert.equal(await page.locator('script,form,input,textarea').count(),0);
         console.log(`PASS ${d.lang} ${width}px: native replacement visit checklist focus, unchecked state and preserved depot evidence`);
 
+        const custody=page.locator('#split-custody-link'), c=custodyContracts[d.lang];
+        assert.equal(await custody.getAttribute('href'),c.href);
+        assert.equal(await custody.getAttribute('lang'),d.lang);
+        assert.equal(await custody.getAttribute('hreflang'),d.lang);
+        assert.equal(await custody.getAttribute('aria-describedby'),'partial-receipt');
+        assert.equal(await custody.innerText(),c.label);
+        assert.equal(await page.locator('#partial-receipt').innerText(),c.note);
+        assert.equal(await page.locator('a[href]').count(),11);
+        await replacement.press('Tab');
+        assert.equal(await custody.evaluate(el=>el===document.activeElement),true);
+        const oldCustody=custodyRequests.length;
+        await page.keyboard.press('Enter');
+        await page.waitForURL(root+c.href);
+        assert.equal(await page.locator('html').getAttribute('lang'),d.lang);
+        assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),root+c.href.split('#')[0]);
+        await page.locator('#split-custody:focus').waitFor({state:'visible',timeout:5000});
+        assert.equal(await page.locator('#split-custody tbody tr').count(),4);
+        assert.equal(await page.locator('input,form').count(),0);
+        assert.deepEqual(custodyRequests.slice(oldCustody),[root+c.href.split('#')[0]]);
+        await page.goBack();await page.waitForURL(url+'#transfer-example');
+        assert.equal(await page.locator('tbody').innerText(),before);
+        assert.equal(await page.locator('#partial-receipt').innerText(),c.note);
+        assert.equal(await page.locator('script,form,input,textarea').count(),0);
+        console.log(`PASS ${d.lang} ${width}px: separate partial receipt case and native split custody focus/Back`);
         const next = locales[(locales.indexOf(d)+1)%locales.length];
         await documentVisit(page, url);
         await tabTo(page, skip);
