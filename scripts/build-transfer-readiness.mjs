@@ -10,6 +10,7 @@ function buildDepot(d,list) {
  const code=d.lang.slice(0,2);
  const parts=`/zion-ai-spare-parts-matcher/${code==="en"?"":`index-${d.lang.toLowerCase()}.html`}#guide`;
  const visit=`/zion-ai-site-survey-planner/${code==="en"?"":`index-${d.lang.toLowerCase()}.html`}#visit-checklist`;
+ const custody=`/zion-app-network/asset-return-verification-guide${d.suffix}.html#split-custody`;
  return `<!doctype html>
 <html lang="${d.lang}">
 <head>
@@ -51,6 +52,8 @@ ${list.map(x=>`<a href="${path(x)}#transfer-example" lang="${x.lang}" hreflang="
 <a id="verify-part" href="${parts}" hreflang="${d.lang}">${esc(d.verifyPart)}</a>
 <p><a id="replacement-visit-link" href="${visit}" lang="${d.lang}" hreflang="${d.lang}" aria-describedby="replacement-visit-note">${esc(d.visitChecklistLabel)}</a></p>
 <p id="replacement-visit-note">${esc(d.visitChecklistNote)}</p>
+<p id="partial-receipt">${esc(d.partialReceipt)}</p>
+<p><a id="split-custody-link" href="${custody}" lang="${d.lang}" hreflang="${d.lang}" aria-describedby="partial-receipt">${esc(d.custodyLink)}</a></p>
 </section>
 </main>
 <footer>
